@@ -1,8 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { q } from "@/lib/db";
-
-const UPLOAD_DIR = path.join(process.cwd(), "uploads");
+import { UPLOAD_DIR } from "@/lib/uploads";
 
 export async function GET(_: Request, { params }: { params: Promise<{ file: string }> }) {
   const { file } = await params;

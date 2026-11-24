@@ -12,8 +12,8 @@ import { q } from "./db";
 import { login, logout, requireAdmin } from "./auth";
 import { ENTITIES, SETTINGS_GROUPS, type Field } from "./entities";
 import { sanitizeHtml } from "./richtext";
+import { UPLOAD_DIR } from "./uploads";
 
-const UPLOAD_DIR = path.join(process.cwd(), "uploads");
 const ALLOWED: Record<string, string> = {
   "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp", "image/gif": ".gif", "image/avif": ".avif",
 };
