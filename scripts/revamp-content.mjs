@@ -15,17 +15,17 @@ const SERVICES = {
   "Construction Services": {
     slug: "construction",
     related: "Construction",
-    scope: ["Renovation", "Remodeling", "Project Management"],
+    scope: ["Renovation", "Remodeling", "Development"],
   },
-  "Real Estate Services": {
+  "Real Estate Services & Development": {
     slug: "real-estate",
     related: "Architectural Design",
     scope: ["Consultancy services", "Property Development"],
   },
-  "Development": {
-    slug: "development",
-    related: "Construction",
-    scope: ["Concept creation and feasibility studies", "Strategic planning", "Design coordination", "Execution and completion"],
+  "Consultancy and Project Management": {
+    slug: "consultancy",
+    related: "Project Management",
+    scope: ["Consultancy services", "Project Management"],
   },
 };
 
