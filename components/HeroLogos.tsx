@@ -56,7 +56,7 @@ export function HeroLogos({ clients }: { clients: Logo[] }) {
     <ul
       ref={ref}
       aria-label="Companies we have worked with"
-      className="pointer-events-auto flex w-full max-w-[1100px] touch-pan-x items-center justify-start gap-8 overflow-x-auto overscroll-x-contain px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:justify-center sm:gap-6 sm:overflow-visible sm:px-0 lg:gap-12"
+      className="pointer-events-auto flex w-full max-w-[1100px] touch-pan-x items-center justify-start gap-8 overflow-x-auto overscroll-x-contain px-[10%] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:justify-center sm:gap-6 sm:overflow-visible sm:px-4 lg:gap-12"
     >
       {clients.map((c, i) => (
         <li

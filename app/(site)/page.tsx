@@ -107,7 +107,7 @@ export default async function Home() {
         />
         {/* Client logos: sit on the white curve, slide in once on load and stay put while the slides change */}
         {clients.length > 0 && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-[var(--hero-curve)] items-center justify-center px-2 pt-3 sm:px-4 sm:pt-5">
+          <div className="hero-logos pointer-events-none absolute z-20 flex items-center justify-center pt-3 sm:pt-5">
             <HeroLogos clients={clients} />
           </div>
         )}
