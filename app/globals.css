@@ -140,6 +140,11 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offs
 .hero-curve::before { height: calc(var(--hero-curve) + 7px); background: var(--color-gold); z-index: 9; }
 .hero-curve::after { height: var(--hero-curve); background: #fff; z-index: 10; }
 
+/* client logos on the hero curve: slide in from the right once on load, staggered; independent of the slider */
+@keyframes logoIn { from { opacity: 0; transform: translate3d(70px, 0, 0); } to { opacity: 1; transform: none; } }
+.hero-logo { animation: logoIn .9s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(1s + 130ms * var(--li, 0)); }
+@media (prefers-reduced-motion: reduce) { .hero-logo { animation: none; } }
+
 /* article text: used by the public article page and inside the admin editor so both look the same */
 .article-prose { font-family: var(--f-quicksand), sans-serif; font-size: 17px; line-height: 1.95; color: #444; overflow-wrap: anywhere; }
 .article-prose > :first-child { margin-top: 0; }

@@ -104,6 +104,18 @@ export default async function Home() {
             ),
           }))}
         />
+        {/* Client logos: sit on the white curve, slide in once on load and stay put while the slides change */}
+        {clients.length > 0 && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-[var(--hero-curve)] items-center justify-center px-4 pt-3 sm:pt-5">
+            <ul className="flex max-w-[1100px] items-center justify-center gap-5 sm:gap-10 lg:gap-14" aria-label="Companies we have worked with">
+              {clients.slice(0, 6).map((c, i) => (
+                <li key={c.id} className="hero-logo relative h-[24px] w-[64px] sm:h-[34px] sm:w-[100px] lg:h-[44px] lg:w-[130px] [&:nth-child(n+4)]:hidden sm:[&:nth-child(n+4)]:block" style={{ ["--li" as string]: i }}>
+                  <Image src={`/media/${c.filename}`} alt={c.name} fill sizes="130px" className="object-contain" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       {/* Intro + carousel */}
