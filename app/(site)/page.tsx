@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Crossfade } from "@/components/Crossfade";
 import { Slider } from "@/components/Slider";
+import { HeroLogos } from "@/components/HeroLogos";
 import { CoverflowSlider } from "@/components/CoverflowSlider";
 import { InfoIcon } from "@/components/Icons";
 import { Testimonials } from "@/components/Testimonials";
@@ -106,14 +107,8 @@ export default async function Home() {
         />
         {/* Client logos: sit on the white curve, slide in once on load and stay put while the slides change */}
         {clients.length > 0 && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-[var(--hero-curve)] items-center justify-center px-4 pt-3 sm:pt-5">
-            <ul className="flex w-full max-w-[1100px] items-center justify-center gap-2 sm:gap-6 lg:gap-12" aria-label="Companies we have worked with">
-              {clients.map((c, i) => (
-                <li key={c.id} className="hero-logo relative h-[22px] min-w-0 max-w-[130px] flex-1 sm:h-[34px] lg:h-[44px]" style={{ ["--li" as string]: i }}>
-                  <Image src={`/media/${c.filename}`} alt={c.name} fill sizes="130px" className="object-contain" />
-                </li>
-              ))}
-            </ul>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-[var(--hero-curve)] items-center justify-center px-2 pt-3 sm:px-4 sm:pt-5">
+            <HeroLogos clients={clients} />
           </div>
         )}
       </section>
