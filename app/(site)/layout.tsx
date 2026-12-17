@@ -63,10 +63,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <a href="#main" className="sr-only z-[100] rounded bg-gold px-4 py-2 font-quicksand text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
       {/* top info bar */}
       <div className="bg-topbar text-white">
-        <div className="mx-auto flex max-w-[1140px] flex-wrap items-center gap-x-6 px-5 font-poppins text-[13px] font-light">
-          {s.email && <a href={`mailto:${s.email}`} className="flex items-center gap-2 py-2 hover:text-gold"><MailIcon className="h-3.5 w-3.5 text-gold" />{s.email}</a>}
-          {s.phone && <a href={`tel:${tel(s.phone)}`} className="flex items-center gap-2 py-2 hover:text-gold"><PhoneIcon className="h-3.5 w-3.5 text-gold" />{s.phone}</a>}
-          {s.hours && <span className="flex items-center gap-2"><InfoIcon className="h-3.5 w-3.5 text-gold" />Opening time: {s.hours.replace(/\s*\/\s*/g, " ")}</span>}
+        <div className="mx-auto flex max-w-[1140px] items-center justify-between gap-x-3 px-4 font-poppins text-[12px] font-light sm:justify-start sm:gap-x-6 sm:px-5 sm:text-[13px]">
+          {s.email && <a href={`mailto:${s.email}`} className="flex min-w-0 items-center gap-1.5 py-2 hover:text-gold sm:gap-2"><MailIcon className="h-3.5 w-3.5 text-gold" />{s.email}</a>}
+          {s.phone && <a href={`tel:${tel(s.phone)}`} className="flex shrink-0 items-center gap-1.5 py-2 hover:text-gold sm:gap-2"><PhoneIcon className="h-3.5 w-3.5 text-gold" />{s.phone}</a>}
+          {s.hours && <span className="hidden items-center gap-2 sm:flex"><InfoIcon className="h-3.5 w-3.5 text-gold" />Opening time: {s.hours.replace(/\s*\/\s*/g, " ")}</span>}
         </div>
       </div>
 
