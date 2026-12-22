@@ -94,5 +94,15 @@ for (const [old, next] of [
   await pool.query("UPDATE faqs SET answer=replace(answer,$1,$2) WHERE strpos(answer,$1) > 0", [old, next]);
 }
 
+// new office address and map location; FAQ answers that quote the old address follow
+const address = "112 Muritala Mohammed Way, Ebute Meta, Lagos";
+const { rows: [was] } = await pool.query("SELECT value FROM settings WHERE key='address'");
+if (was?.value && was.value !== address) {
+  await pool.query("UPDATE faqs SET answer=replace(answer,$1,$2) WHERE strpos(answer,$1) > 0", [was.value, address]);
+}
+for (const [key, value] of [["address", address], ["map_query", "112 Murtala Muhammed Way, Ebute Metta, Lagos, Nigeria"]]) {
+  await pool.query("UPDATE settings SET value=$2 WHERE key=$1", [key, value]);
+}
+
 console.log("services updated");
 await pool.end();
