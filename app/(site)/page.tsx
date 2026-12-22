@@ -2,14 +2,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { Crossfade } from "@/components/Crossfade";
 import { HeroLogos } from "@/components/HeroLogos";
-import { CoverflowSlider } from "@/components/CoverflowSlider";
 import { Testimonials } from "@/components/Testimonials";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { ProjectCard } from "@/components/ProjectCard";
 import { StatsStrip } from "@/components/StatsStrip";
-import { CeoSection } from "@/components/CeoSection";
-import { getMediaByIds, getProjects, getSettings, parseIds } from "@/lib/content";
+import { getProjects, getSettings } from "@/lib/content";
 import { q } from "@/lib/db";
 
 type Slide = { id: number; label: string; title: string; button_text: string; button_link: string; filename: string | null; alt: string | null };
@@ -50,11 +48,10 @@ function SplitTitle({ text }: { text: string }) {
 
 export default async function Home() {
   const s = await getSettings();
-  const [slides, services, clients, carousel, stats, steps, faqs, featured] = await Promise.all([
+  const [slides, services, clients, stats, steps, faqs, featured] = await Promise.all([
     q<Slide>(`SELECT s.id, s.label, s.title, s.button_text, s.button_link, m.filename, m.alt FROM slides s LEFT JOIN media m ON m.id = s.image_id ORDER BY s.sort, s.id`),
     q<Service>(`SELECT s.id, s.slug, s.title, s.subtitle, s.description, s.link, m.filename, b.filename AS back_filename FROM services s LEFT JOIN media m ON m.id = s.image_id LEFT JOIN media b ON b.id = s.back_image_id ORDER BY s.sort, s.id`),
     q<Client>(`SELECT c.id, c.name, m.filename FROM clients c JOIN media m ON m.id = c.image_id ORDER BY c.sort, c.id`),
-    getMediaByIds(parseIds(s.carousel_ids)),
     q<{ id: number; value: number; suffix: string; label: string }>("SELECT id, value, suffix, label FROM stats ORDER BY sort, id"),
     q<{ id: number; title: string; description: string }>("SELECT id, title, description FROM steps ORDER BY sort, id"),
     q<{ question: string; answer: string }>("SELECT question, answer FROM faqs WHERE service_id IS NULL ORDER BY sort, id"),
@@ -110,29 +107,7 @@ export default async function Home() {
         )}
       </section>
 
-      {/* Intro + carousel */}
-      <section className="bg-white py-14 sm:py-[85px]">
-        <div className="mx-auto grid max-w-[1100px] items-center gap-10 px-5 md:grid-cols-2 md:gap-8 min-[1100px]:grid-cols-[1fr_560px] min-[1100px]:gap-10 min-[1100px]:pl-[62px]">
-          <div>
-            <h1 className="font-cormorant text-[28px] font-semibold leading-[1.35] text-black sm:text-[32px]">{s.intro_heading}</h1>
-            <span className="mt-4 block h-px w-full max-w-[340px] bg-black/60" />
-            <p className="mt-7 font-raleway text-[8px] font-normal uppercase tracking-[4.7px] text-black">Our story</p>
-            <h2 className="mt-1 font-quicksand text-[32px] font-normal tracking-[1px] text-black">About us</h2>
-            <span className="rule mt-3 text-black" />
-            <p className="mt-5 max-w-[476px] font-quicksand text-[15px] font-light leading-[1.8] tracking-[1px] text-black">{s.about_text}</p>
-            <Link href="/about" className="btn-gold mt-6">Read More</Link>
-          </div>
-          {carousel.length > 0 && (
-            <CoverflowSlider autoplay={3000} className="aspect-[560/636] w-full">
-              {carousel.map((m, i) => (
-                <div key={m.id} className="relative h-full w-full">
-                  <Image src={`/media/${m.filename}`} alt={m.alt} fill sizes="(min-width:768px) 560px, 100vw" priority={i === 0} draggable={false} className="object-cover" />
-                </div>
-              ))}
-            </CoverflowSlider>
-          )}
-        </div>
-      </section>
+      <h1 className="sr-only">{s.intro_heading}</h1>
 
       <StatsStrip stats={stats} />
 
@@ -158,8 +133,6 @@ export default async function Home() {
           </div>
         </section>
       )}
-
-      <CeoSection s={s} />
 
       <Testimonials />
 
