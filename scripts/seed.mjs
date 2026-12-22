@@ -103,7 +103,7 @@ const S = {
   phone: "+234 8183999000",
   email: "info@ethosmatrix.com",
   hours: "Mon-Fri / 8:00 AM - 5:00 PM",
-  whatsapp: "2348183999000",
+  whatsapp: "2348176900000",
   map_query: "112 Murtala Muhammed Way, Ebute Metta, Lagos, Nigeria",
   seo_description: "Ethos Matrix Limited is a Nigerian turnkey real estate company offering architectural design, construction services, real estate services, and consultancy and project management.",
   intro_heading: "From revitalizing existing structures to shaping new horizons, we specialize in turning ambitious visions into tangible reality.",

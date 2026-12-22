@@ -12,6 +12,17 @@ const client = new pg.Client({ connectionString: process.env.DATABASE_URL, conne
 await client.connect();
 await client.query(readFileSync(new URL("../lib/schema.sql", import.meta.url), "utf8"));
 
+// new WhatsApp number, recorded separately so it also reaches databases that already ran the changes below.
+// One statement, so it is recorded only if it runs, and never overwrites a later edit in /admin.
+const wa = await client.query(
+  `WITH run AS (
+     INSERT INTO migrations (name) SELECT $1 WHERE EXISTS (SELECT 1 FROM settings) ON CONFLICT DO NOTHING RETURNING 1
+   )
+   UPDATE settings SET value=$2 WHERE key='whatsapp' AND EXISTS (SELECT 1 FROM run)`,
+  ["2026-12-whatsapp-number", "2348176900000"],
+);
+if (wa.rowCount) console.log("WhatsApp number updated");
+
 // all or nothing; the lock stops two containers starting together from both running it
 await client.query("BEGIN");
 await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", [NAME]);
