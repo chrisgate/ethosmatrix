@@ -7,8 +7,11 @@ WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 
 COPY package.json package-lock.json ./
-# retried: a dropped connection to the npm registry otherwise fails the whole deploy
-RUN npm ci || (sleep 30 && npm ci) || (sleep 60 && npm ci)
+# Retried because a dropped registry connection fails the deploy. npm also silently skips a
+# platform binary (Tailwind, sharp) whose download fails, so loading them is part of each attempt.
+ENV NPM_CONFIG_FETCH_RETRIES=5
+RUN install() { npm ci && node -e "require('@tailwindcss/oxide'); require('lightningcss'); require('sharp')"; }; \
+  install || (sleep 30 && install) || (sleep 60 && install)
 
 COPY . .
 RUN npm run build && npm prune --omit=dev && mkdir -p uploads
