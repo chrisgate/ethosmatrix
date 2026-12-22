@@ -14,10 +14,9 @@ export const metadata: Metadata = {
 
 export default async function AboutPage() {
   const s = await getSettings();
-  const [banner, photos, brochure] = await Promise.all([
+  const [banner, photos] = await Promise.all([
     getMedia(s.banner_about_id),
     getMediaByIds(parseIds(s.about_images)),
-    getMedia(s.brochure_image_id),
   ]);
   const values = lines(s.values).map((l) => l.split("|").map((x) => x.trim()));
 
@@ -45,7 +44,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-cream pb-24 pt-16 sm:pt-24 min-[1100px]:pb-[170px]">
+      <section className="bg-cream py-16 sm:py-24">
         <div className="mx-auto max-w-[1140px] px-5">
           <h2 className="text-center font-inter text-[40px] font-light leading-none tracking-[-.5px] text-[#754f38] sm:text-[66px]">Core Values</h2>
           <p className="mx-auto mt-5 max-w-[780px] text-center font-hind text-[15px] font-normal leading-[26px] text-[#727982]">{s.values_intro}</p>
@@ -59,24 +58,6 @@ export default async function AboutPage() {
               </div>
             ))}
           </div>
-
-          {brochure && s.brochure_url && (
-            <div className="mx-auto mt-20 grid max-w-[900px] items-center gap-10 md:grid-cols-[1fr_1fr]">
-              <div className="relative aspect-[4/3] bg-white p-3 shadow-lg">
-                <div className="relative h-full w-full">
-                  <Image src={`/media/${brochure.filename}`} alt={brochure.alt} fill sizes="440px" className="object-cover" />
-                </div>
-              </div>
-              <div className="border-y border-black/30 py-6">
-                <h3 className="font-mulish text-[26.6px] font-semibold leading-tight text-[#3f3521]">Download Our Brochure</h3>
-                <p className="mt-1 border-t border-black/20 pt-2 font-mulish text-[9.8px] font-semibold uppercase tracking-[3px] text-[#352404]">Or read our corporate brochure</p>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <a href={s.brochure_url} download className="rounded-full bg-[#b8a58f] px-6 py-2.5 font-roboto text-[15px] font-normal text-white hover:opacity-90">Download ⤓</a>
-                  <a href={s.brochure_url} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#6b7280] px-6 py-2.5 font-roboto text-[15px] font-normal text-white hover:opacity-90">Content Preview</a>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       </section>
 
