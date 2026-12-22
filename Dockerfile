@@ -15,4 +15,5 @@ RUN npm run build && npm prune --omit=dev && mkdir -p uploads
 ENV NODE_ENV=production PORT=3000 UPLOAD_DIR=/app/uploads
 VOLUME /app/uploads
 EXPOSE 3000
-CMD ["npm", "start"]
+# content migration first (runs once); the site still starts if it fails
+CMD ["sh", "-c", "node scripts/migrate-services.mjs; exec npm start"]

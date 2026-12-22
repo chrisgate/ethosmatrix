@@ -152,3 +152,6 @@ ALTER TABLE media ADD COLUMN IF NOT EXISTS height INT;
 
 -- blog: comma-separated categories, e.g. "Article, Construction"
 ALTER TABLE posts ADD COLUMN IF NOT EXISTS categories TEXT NOT NULL DEFAULT '';
+
+-- one-off content migrations that have already run (see scripts/migrate-services.mjs)
+CREATE TABLE IF NOT EXISTS migrations (name TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT now());

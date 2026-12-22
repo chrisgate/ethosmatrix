@@ -74,5 +74,6 @@ The repo has a `Dockerfile`, so Coolify builds it as is (no extra config files).
 8. **Create the admin login:** Application > Terminal, run `npm run admin`. Then sign in at `/admin/login`.
 9. Turn off "publicly available" on the database again if you enabled it.
 
-Redeploys keep the database and the uploads folder; only the code changes.
+Redeploys keep the database and the uploads folder. When the app starts it also applies any pending content
+migration (`scripts/migrate-services.mjs`), once per database; check the deployment logs for its message.
 
