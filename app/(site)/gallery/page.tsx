@@ -7,7 +7,7 @@ import { q } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "Photos of Ethos Matrix projects across design, construction and development, and moments from our events.",
+  description: "Photos of Ethos Matrix projects across architectural design, construction services, real estate services, and consultancy and project management, and moments from our events.",
 };
 
 type P = { id: number; title: string; slug: string; categories: string[]; cover_id: number | null; gallery_ids: number[] };

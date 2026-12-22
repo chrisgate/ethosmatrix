@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
   title: { default: "Ethos Matrix Limited", template: "%s - Ethos Matrix Limited" },
   description:
-    "Ethos Matrix Limited is a Nigerian turnkey real estate company offering architectural design, construction and property development.",
+    "Ethos Matrix Limited is a Nigerian turnkey real estate company offering architectural design, construction services, real estate services, and consultancy and project management.",
   // Each page's own address is its canonical URL; share cards fall back to app/opengraph-image.jpg.
   alternates: { canonical: "./" },
   openGraph: { type: "website", siteName: "Ethos Matrix Limited", locale: "en_NG" },

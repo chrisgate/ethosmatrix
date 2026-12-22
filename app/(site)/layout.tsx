@@ -175,7 +175,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <WhatsAppChat
           number={wa}
           title={s.wa_title || "Hello there"}
-          message={s.wa_message || `Welcome to ${name}. We are a Nigerian turnkey real estate company offering design, planning, construction and finishing.
+          message={s.wa_message || `Welcome to ${name}. We are a Nigerian turnkey real estate company offering architectural design, construction services, real estate services, and consultancy and project management.
 
 Please tell us your name and how we can help you today.`}
           prefill={s.wa_prefill || `Hello ${name}, I would like to make an enquiry.`}

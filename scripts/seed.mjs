@@ -105,9 +105,9 @@ const S = {
   hours: "Mon-Fri / 8:00 AM - 5:00 PM",
   whatsapp: "2348183999000",
   map_query: "17th Floor, Elephant House, 214 Broadstreet Marina, Lagos",
-  seo_description: "Ethos Matrix Limited is a Nigerian turnkey real estate company offering architectural design, construction and property development.",
+  seo_description: "Ethos Matrix Limited is a Nigerian turnkey real estate company offering architectural design, construction services, real estate services, and consultancy and project management.",
   intro_heading: "From revitalizing existing structures to shaping new horizons, we specialize in turning ambitious visions into tangible reality.",
-  about_text: "We are a Nigerian-based turnkey real estate company that offers a comprehensive range of services, from design and planning to construction and finishing. We have worked on various projects, including office design, hospitality design, and residential design.",
+  about_text: "We are a Nigerian-based turnkey real estate company that offers architectural design, construction services, real estate services, and consultancy and project management. We have worked on various projects, including office design, hospitality design, and residential design.",
   carousel_ids: (await ids([
     "2026/02/bedroom.jpg", "2026/02/fluted-panel-installation-2-scaled.jpg", "2024/10/IMG_5117-scaled.jpg",
     "2026/02/dividers-installation-3-scaled.jpg", "2026/02/dividers-installation-4-scaled.jpg", "2026/02/marking-out-scaled.jpg",
@@ -129,7 +129,7 @@ const S = {
   ])).join(","),
   about_heading: "We transform your space into a functional and beautiful spot, with our bespoke design solution",
   about_page_text:
-    "We are a Nigerian-based turnkey real estate company that offers a comprehensive range of services, from design and planning to construction and finishing. We have worked on various projects, including office design, hospitality design, and residential design.\n\nOur approach blends innovation and tradition to craft spaces that make an enduring impact, encompassing everything from rejuvenating interiors to reimagining exteriors. With a steadfast commitment to excellence, our renovations exceed expectations. Our artisans infuse skill and passion into each project, breathing new life into homes and spaces. Whether it's restoring historical charm or crafting modern marvels, we're your partners in uncovering potential. Experience the art of renovation and redefine your surroundings with us.",
+    "We are a Nigerian-based turnkey real estate company that offers architectural design, construction services, real estate services, and consultancy and project management. We have worked on various projects, including office design, hospitality design, and residential design.\n\nOur approach blends innovation and tradition to craft spaces that make an enduring impact, encompassing everything from rejuvenating interiors to reimagining exteriors. With a steadfast commitment to excellence, our renovations exceed expectations. Our artisans infuse skill and passion into each project, breathing new life into homes and spaces. Whether it's restoring historical charm or crafting modern marvels, we're your partners in uncovering potential. Experience the art of renovation and redefine your surroundings with us.",
   about_images: (await ids(["2024/09/view-1.jpg", "2024/09/view-3-1.jpg", "2024/09/view-2-1.jpg"])).join(","),
   values_intro: "We believe that diligence is the foundation of brilliance and that integrity will always be rewarded. Furthermore, we hold the view that excellence is not merely a skill but an attitude. These principles guide our work as we strive to elevate Africa’s luxury living to perfection.",
   values: "Deligence | Going the extra mile to Achieve extra ordinary result is the foundation of who we are\nIntegrity | Being a man of our word and doing what we say we will do\nExcellence | Exceeding expectations in the delivery of quality in everything we do",
@@ -143,7 +143,7 @@ const S = {
   banner_projects_id: await one("2026/02/Real-D.jpg.jpeg"),
   banner_gallery_id: await one("2024/07/2-1.webp"),
   banner_contact_id: await one("2024/11/Enscape_2024-11-13-14-35-18_4D1.png"),
-  footer_services: "Construction Consultant\nArchitecture Design\nReal Estate\nProperty Development",
+  footer_services: "Architectural Design\nConstruction Services\nReal Estate Services\nConsultancy and Project Management",
 };
 for (const [k, v] of Object.entries(S)) {
   await q("INSERT INTO settings (key, value) VALUES ($1,$2)", [k, String(v ?? "")]);
@@ -161,8 +161,8 @@ for (const [i, [label, title, bt, bl, rel]] of slides.entries()) {
 // --- services
 const services = [
   ["Architectural Design", "Exterior/Facade, Interior Design", "We provide innovative and functional architectural solutions tailored to client needs. Our services include **Exterior / Facade Design,** creating visually striking and climate-responsive building envelopes, and **Interior Design,** delivering well-planned, aesthetic, and comfortable interior spaces that balance beauty with functionality.", "2026/02/Enscape_2024-09-19-15-31-28_Balcony-4-scaled-1.png", null, "/projects/architectural-design"],
-  ["Construction Services", "Strategic Planning/Design Coordination", "Our construction services ensure quality, efficiency, and durability at every stage. We handle **Renovation** and **Remodeling** to upgrade and transform existing spaces, alongside **Development**, from concept creation and feasibility studies to execution and completion.", "2019/06/flow02.webp", null, "/projects/construction"],
-  ["Real Estate Services & Development", "Consultancy Services/Property Development", "We offer professional **Consultancy services** to guide clients in informed property decisions and strategic investments. Our **Property Development** service covers planning, development, and execution of residential and commercial projects, delivering value-driven and sustainable real estate solutions.", "2026/02/Image_1-2-scaled.png", "2026/02/Image_4-1-scaled.png", "/projects/architectural-design"],
+  ["Construction Services", "Strategic Planning/Design Coordination", "Our construction services ensure quality, efficiency, and durability at every stage. We handle **Renovation** and **Remodeling** to upgrade and transform existing spaces.", "2019/06/flow02.webp", null, "/projects/construction"],
+  ["Real Estate Services", "Consultancy Services", "We offer professional **Consultancy services** to guide clients in informed property decisions and strategic investments.", "2026/02/Image_1-2-scaled.png", "2026/02/Image_4-1-scaled.png", "/projects/architectural-design"],
   ["Consultancy and Project Management", "Consultancy/Project Management", "We offer professional **Consultancy services** to guide clients in informed property decisions and strategic investments, alongside comprehensive **Project Management** to oversee planning, coordination, budgeting, and timely delivery.", "2026/02/5-2-scaled-1.jpg", null, "/projects/project-management"],
 ];
 for (const [i, [t, st, d, rel, backRel, link]] of services.entries()) {

@@ -6,7 +6,7 @@ import { submitQuote } from "@/lib/actions";
 
 export const metadata: Metadata = {
   title: "Schedule an Appointment",
-  description: "Share your project brief with Ethos Matrix and book an appointment to discuss design, construction or development.",
+  description: "Share your project brief with Ethos Matrix and book an appointment to discuss architectural design, construction services, real estate services, or consultancy and project management.",
 };
 
 type SP = { sent?: string; error?: string; service?: string; project?: string };

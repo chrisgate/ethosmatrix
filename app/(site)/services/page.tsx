@@ -8,7 +8,7 @@ import { q } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Architectural design, construction, real estate consultancy and property development from Ethos Matrix.",
+  description: "Architectural design, construction services, real estate services, and consultancy and project management from Ethos Matrix.",
 };
 
 type Service = { id: number; title: string; slug: string; subtitle: string; description: string; filename: string | null };

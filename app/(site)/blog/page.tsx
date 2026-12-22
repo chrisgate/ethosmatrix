@@ -13,7 +13,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const sp = await searchParams;
   return {
     title: "Blog",
-    description: "Ideas, news and project stories from Ethos Matrix on design, construction and property development in Nigeria.",
+    description: "Ideas, news and project stories from Ethos Matrix on architectural design, construction services, real estate services, and consultancy and project management in Nigeria.",
     // filtered views are thin duplicates of the main list
     robots: sp.q || sp.category || sp.month ? { index: false, follow: true } : undefined,
   };
@@ -50,7 +50,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
           <h1 className="font-quicksand text-[44px] font-bold leading-none sm:text-[64px]">Blog</h1>
           <span className="mt-5 block h-[3px] w-14 rounded bg-gold" />
           <p className="mt-6 max-w-[500px] font-quicksand text-[17px] font-light leading-relaxed text-white/85">
-            {s.blog_intro || "Ideas, news and project stories from Ethos Matrix. Learn more about design, construction and property development in Nigeria."}
+            {s.blog_intro || "Ideas, news and project stories from Ethos Matrix. Learn more about architectural design, construction services, real estate services, and consultancy and project management in Nigeria."}
           </p>
         </div>
         <a href="#posts" aria-label="Scroll to articles" className="absolute bottom-3 left-1/2 -translate-x-1/2 p-3 text-gold motion-safe:animate-bounce">

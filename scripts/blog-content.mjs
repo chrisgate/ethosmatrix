@@ -83,7 +83,7 @@ A turnkey service usually brings several stages under one roof:
 
 ## Where Ethos Matrix fits
 
-Ethos Matrix is a Nigerian-based turnkey real estate company offering design, planning, construction and finishing. Read more [about us](/about) or see our [services](/services).`,
+Ethos Matrix is a Nigerian-based turnkey real estate company offering architectural design, construction services, real estate services, and consultancy and project management. Read more [about us](/about) or see our [services](/services).`,
   },
   {
     title: "Renovation or Remodeling? How to Choose the Right Approach",
@@ -137,7 +137,7 @@ export async function applyBlogContent(q) {
   }
   await q(
     "INSERT INTO settings (key, value) VALUES ('blog_intro', $1) ON CONFLICT (key) DO NOTHING",
-    ["Ideas, news and project stories from Ethos Matrix. Learn more about design, construction and property development in Nigeria."],
+    ["Ideas, news and project stories from Ethos Matrix. Learn more about architectural design, construction services, real estate services, and consultancy and project management in Nigeria."],
   );
   console.log(`added ${POSTS.length} starter articles`);
 }

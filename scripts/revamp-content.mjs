@@ -15,12 +15,12 @@ const SERVICES = {
   "Construction Services": {
     slug: "construction",
     related: "Construction",
-    scope: ["Renovation", "Remodeling", "Development"],
+    scope: ["Renovation", "Remodeling"],
   },
-  "Real Estate Services & Development": {
+  "Real Estate Services": {
     slug: "real-estate",
     related: "Architectural Design",
-    scope: ["Consultancy services", "Property Development"],
+    scope: ["Consultancy services"],
   },
   "Consultancy and Project Management": {
     slug: "consultancy",
@@ -37,8 +37,8 @@ const STEPS = [
 ];
 
 const FAQS = [
-  ["What does Ethos Matrix do?", "We are a Nigerian-based turnkey real estate company offering a comprehensive range of services, from design and planning to construction and finishing. We have worked on office, hospitality and residential projects."],
-  ["Do you handle both design and construction?", "Yes. Our turnkey approach covers conceptual design, architectural design, construction and project management, so one team can take a project from idea to completion."],
+  ["What does Ethos Matrix do?", "We are a Nigerian-based turnkey real estate company offering architectural design, construction services, real estate services, and consultancy and project management. We have worked on office, hospitality and residential projects."],
+  ["Do you handle both design and construction?", "Yes. Our turnkey approach covers architectural design, construction services, real estate services, and consultancy and project management, so one team can take a project from idea to completion."],
   ["Where are you based and when can I visit?", "Our office is at {address}. We are open {hours}."],
   ["How do I start a project?", "Request an appointment or send us your project brief on the quote page, and we will get back to you to discuss your requirements."],
 ];
@@ -52,12 +52,12 @@ const SETTINGS = {
   cta_text: "Tell us about your project and we will help you take it from concept to completion.",
   cta_button: "Start your project",
   quote_intro: "Tell us about your project. Share what you have in mind and we will get back to you to discuss the next steps.",
-  quote_types: "Conceptual Design\nArchitectural Design\nConstruction\nRenovation & Remodeling\nProject Management\nReal Estate Consultancy\nProperty Development\nOther",
+  quote_types: "Architectural Design\nConstruction Services\nReal Estate Services\nConsultancy and Project Management\nOther",
   quote_timelines: "As soon as possible\nWithin 3 months\n3 to 6 months\n6 to 12 months\nJust exploring",
   quote_budgets: "",
   same_as: "",
   wa_title: "Hello there",
-  wa_message: "Welcome to Ethos Matrix Limited. We are a Nigerian turnkey real estate company offering design, planning, construction and finishing.
+  wa_message: "Welcome to Ethos Matrix Limited. We are a Nigerian turnkey real estate company offering architectural design, construction services, real estate services, and consultancy and project management.
 
 Please tell us your name and how we can help you today.",
   wa_prefill: "Hello Ethos Matrix, I would like to make an enquiry.",
