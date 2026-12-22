@@ -7,7 +7,8 @@ WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 
 COPY package.json package-lock.json ./
-RUN npm ci
+# retried: a dropped connection to the npm registry otherwise fails the whole deploy
+RUN npm ci || (sleep 30 && npm ci) || (sleep 60 && npm ci)
 
 COPY . .
 RUN npm run build && npm prune --omit=dev && mkdir -p uploads
